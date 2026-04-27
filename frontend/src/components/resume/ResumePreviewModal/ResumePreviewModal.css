@@ -1,0 +1,218 @@
+/* ══════════════════════════════════════════════════════
+   RESUME PREVIEW MODAL — PREMIUM DARK OVERLAY
+   ══════════════════════════════════════════════════════ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 14, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: modalFadeIn 0.3s ease both;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-container {
+  background: #0d1221;
+  border: 1px solid rgba(99, 162, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  width: 100%;
+  max-width: 900px;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-header-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(91, 159, 255, 0.1);
+  color: #5b9fff;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f0f4ff;
+  margin: 0;
+}
+
+.modal-subtitle {
+  font-size: 12px;
+  color: #5a7090;
+}
+
+.modal-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-close-btn {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 85, 119, 0.15);
+  background: transparent;
+  color: #5a7090;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 85, 119, 0.08);
+  border-color: rgba(255, 85, 119, 0.3);
+  color: #ff5577;
+}
+
+/* Body (The scrollable gray area) */
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  background: #080c14;
+  padding: 40px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* The actual "Paper" resume */
+.resume-preview-wrap {
+  background: white;
+  width: 100%;
+  max-width: 780px;
+  min-height: 1100px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+  padding: 60px 65px;
+  border-radius: 4px; /* Real paper feels square */
+  color: #1a1a1a;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Resume Document Styles */
+.resume-doc {
+  line-height: 1.5;
+  font-size: 11px;
+}
+
+.resume-header {
+  border-bottom: 2px solid #111;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.resume-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.resume-contact {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.resume-links {
+  font-size: 13px;
+  color: #2563eb;
+}
+
+.section-heading {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1.5px solid #111;
+  padding-bottom: 4px;
+  margin: 24px 0 12px;
+  color: #111;
+}
+
+.entry { margin-bottom: 16px; }
+.entry-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.entry-title { font-weight: 800; font-size: 13.5px; color: #111; }
+.entry-dates { font-size: 12px; color: #666; font-weight: 500; }
+.entry-company { font-weight: 700; font-size: 13px; color: #333; margin-bottom: 6px; }
+
+.resume-doc ul { padding-left: 20px; margin-top: 8px; list-style-type: square; }
+.resume-doc li { margin-bottom: 6px; color: #333; font-size: 12.5px; }
+
+.skill-row { margin-bottom: 6px; font-size: 12.5px; color: #333; }
+.skill-cat { font-weight: 700; color: #111; }
+
+/* Footer */
+.modal-footer {
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.modal-footer-note {
+  font-size: 12px;
+  color: #3e5070;
+}
+
+.modal-footer-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Custom scrollbar for modal body */
+.modal-body::-webkit-scrollbar { width: 8px; }
+.modal-body::-webkit-scrollbar-track { background: transparent; }
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .modal-overlay { padding: 0; }
+  .modal-container { border-radius: 0; max-height: 100vh; height: 100vh; }
+  .resume-preview-wrap { padding: 40px 24px; border-radius: 0; }
+  .modal-footer { flex-direction: column; gap: 16px; align-items: stretch; }
+  .modal-footer-actions { justify-content: center; }
+}

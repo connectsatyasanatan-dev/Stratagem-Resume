@@ -1,0 +1,89 @@
+/* ══════════════ BUTTON COMPONENT ══════════════ */
+/* Premium dark-first design */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* sizes */
+.btn-sm  { padding: 7px 14px; font-size: 12.5px; border-radius: 8px; }
+.btn-md  { padding: 10px 18px; font-size: 13.5px; }
+.btn-lg  { padding: 12px 24px; font-size: 14px; border-radius: 11px; }
+
+/* primary */
+.btn-primary {
+  background: linear-gradient(135deg, #5b9fff 0%, #00d4aa 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 0 20px rgba(91, 159, 255, 0.25);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px rgba(91, 159, 255, 0.45);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+/* secondary */
+.btn-secondary {
+  background: rgba(99, 162, 255, 0.08);
+  color: #8fb8f7;
+  border-color: rgba(99, 162, 255, 0.2);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(91, 159, 255, 0.14);
+  border-color: rgba(91, 159, 255, 0.35);
+  color: #c8d8f0;
+}
+
+/* ghost */
+.btn-ghost {
+  background: transparent;
+  color: #5a7090;
+  border-color: rgba(99, 162, 255, 0.1);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(91, 159, 255, 0.06);
+  color: #8fb8f7;
+}
+
+/* danger */
+.btn-danger {
+  background: rgba(255, 85, 119, 0.1);
+  color: #ff5577;
+  border-color: rgba(255, 85, 119, 0.25);
+}
+.btn-danger:hover:not(:disabled) {
+  background: rgba(255, 85, 119, 0.18);
+  border-color: rgba(255, 85, 119, 0.4);
+}
+
+/* spinner */
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+.btn-sm .loading-spinner { width: 12px; height: 12px; }
+.btn-lg .loading-spinner { width: 16px; height: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
