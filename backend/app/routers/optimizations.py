@@ -96,9 +96,11 @@ async def run_optimization_background(optimization_id: str):
             await db.commit()
 
         except Exception as e:
+            import logging
+            logging.error(f"Optimization failed: {str(e)}")
             try:
                 opt.status = OptimizationStatus.FAILED
-                opt.error_message = str(e)
+                opt.error_message = "The AI was unable to process this request. Please check the job description format and try again."
                 await db.commit()
             except Exception:
                 pass
@@ -149,24 +151,32 @@ async def create_optimization(
 async def list_optimizations(
     page: int = Query(1, ge=1),
     per_page: int = Query(10, ge=1, le=50),
+    search: str | None = Query(None),
     current_user: User = Depends(get_verified_user),
     db: AsyncSession = Depends(get_db),
 ):
     """List user's optimization history"""
     offset = (page - 1) * per_page
 
+    # Build query filters
+    conditions = [Optimization.user_id == current_user.id]
+    if search:
+        search_pattern = f"%{search}%"
+        conditions.append(
+            Optimization.job_title.ilike(search_pattern) | 
+            Optimization.company_name.ilike(search_pattern)
+        )
+
     # Get total count
     count_result = await db.execute(
-        select(func.count(Optimization.id)).where(
-            Optimization.user_id == current_user.id
-        )
+        select(func.count(Optimization.id)).where(*conditions)
     )
     total = count_result.scalar()
 
     # Get optimizations
     result = await db.execute(
         select(Optimization)
-        .where(Optimization.user_id == current_user.id)
+        .where(*conditions)
         .order_by(Optimization.created_at.desc())
         .offset(offset)
         .limit(per_page)

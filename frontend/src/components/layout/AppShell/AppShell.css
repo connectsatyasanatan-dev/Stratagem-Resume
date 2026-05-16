@@ -1,28 +1,40 @@
-/* ─── AppShell Layout ─── */
+/* ═══════════════════════════════════════════════════
+   APP SHELL — Premium Layout System
+   ═══════════════════════════════════════════════════ */
+
 .app-shell {
   display: flex;
   min-height: 100vh;
-  background: #080c14;
+  background: #07090f;
 }
 
+/* ── Main Content Area ──────────────────────────── */
 .app-main {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Synchronized with sidebar spring — same cubic-bezier */
+  transition: margin-left 0.5s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.app-main.sidebar-open   { margin-left: 240px; }
-.app-main.sidebar-closed { margin-left: 0; }
+.app-main.sidebar-open   { margin-left: 256px; }
+.app-main.sidebar-closed { margin-left: 0;     }
 
+/* ── Page Content ────────────────────────────────── */
 .app-content {
   flex: 1;
-  margin-top: 56px;   /* topnav height */
+  margin-top: 60px; /* matches topnav height */
   overflow-x: hidden;
+  position: relative;
 }
 
-@media (max-width: 768px) {
-  .app-main { margin-left: 0 !important; }
-  .app-content { padding: 0; }
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* On tablet/mobile, sidebar overlays — main never shifts */
+  .app-main.sidebar-open,
+  .app-main.sidebar-closed {
+    margin-left: 0;
+  }
 }

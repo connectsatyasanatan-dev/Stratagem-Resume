@@ -8,9 +8,9 @@ export const optimizationsAPI = {
   },
 
   // List user's optimizations
-  list: async (page = 1, perPage = 10) => {
+  list: async (page = 1, perPage = 10, search = '') => {
     const response = await apiClient.get('/optimizations', {
-      params: { page, per_page: perPage }
+      params: { page, per_page: perPage, search }
     })
     return response.data
   },

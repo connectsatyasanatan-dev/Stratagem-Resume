@@ -3,25 +3,26 @@ import { useForm } from 'react-hook-form'
 import { useMutation } from '@tanstack/react-query'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
-  User, Lock, Bell, CreditCard, Shield, 
-  Trash2, Mail, ExternalLink, Moon, Eye, 
-  Settings as SettingsIcon, AlertTriangle, Check
+  User, Lock, Shield, 
+  Trash2, AlertTriangle, Check
 } from 'lucide-react'
 import { useAuthStore } from '../../store/authStore'
 import { useUIStore } from '../../store/uiStore'
-import apiClient from '../../api/client'
+import { usersAPI } from '../../api/users.api'
 import Button from '../../components/ui/Button/Button'
 import Input from '../../components/ui/Input/Input'
+import ConfirmDialog from '../../components/ui/ConfirmDialog/ConfirmDialog'
 import './Settings.css'
 
 const TABS = [
   { id: 'account',  label: 'Account',   icon: User },
   { id: 'security', label: 'Security',  icon: Lock },
-  { id: 'billing',  label: 'Billing',   icon: CreditCard, disabled: true },
 ]
 
 const Settings = () => {
   const [activeTab, setActiveTab] = useState('account')
+  const [isDeleteModalOpen, setDeleteModalOpen] = useState(false)
+  
   const { user, setUser, logout } = useAuthStore()
   const { showSuccess, showError } = useUIStore()
 
@@ -32,7 +33,7 @@ const Settings = () => {
   const { register: regPwd, handleSubmit: handlePwd, reset: resetPwd, formState: { errors: pwdErrors } } = useForm()
 
   const updateMutation = useMutation({
-    mutationFn: (data) => apiClient.put('/users/me', data).then(r => r.data),
+    mutationFn: usersAPI.update,
     onSuccess: (data) => { 
       setUser(data); 
       showSuccess('Profile preferences updated.');
@@ -41,12 +42,20 @@ const Settings = () => {
   })
 
   const passwordMutation = useMutation({
-    mutationFn: (data) => apiClient.post('/users/change-password', data).then(r => r.data),
+    mutationFn: usersAPI.changePassword,
     onSuccess: () => { 
       showSuccess('Security credentials updated.'); 
       resetPwd();
     },
     onError: (err) => showError(err.response?.data?.detail || 'Security update failed'),
+  })
+
+  const deleteAccountMutation = useMutation({
+    mutationFn: usersAPI.deleteAccount,
+    onSuccess: () => {
+      logout()
+    },
+    onError: (err) => showError(err.response?.data?.detail || 'Account deletion failed'),
   })
 
   return (
@@ -70,22 +79,14 @@ const Settings = () => {
               const Icon = tab.icon
               return (
                 <button key={tab.id}
-                  disabled={tab.disabled}
-                  className={`sidebar-btn ${activeTab === tab.id ? 'active' : ''} ${tab.disabled ? 'disabled' : ''}`}
+                  className={`sidebar-btn ${activeTab === tab.id ? 'active' : ''}`}
                   onClick={() => setActiveTab(tab.id)}>
                   <Icon size={18} />
                   <span>{tab.label}</span>
-                  {tab.id === 'account' && <div className="active-dot" />}
+                  {activeTab === tab.id && <div className="active-dot" />}
                 </button>
               )
             })}
-          </div>
-          
-          <div className="sidebar-divider" />
-          
-          <div className="sidebar-info-card">
-            <SettingsIcon size={14} />
-            <span>Advanced settings are currently managed by the administrator.</span>
           </div>
         </div>
 
@@ -139,7 +140,7 @@ const Settings = () => {
                       <p>Permanently remove your data and access to all resume versions.</p>
                     </div>
                   </div>
-                  <Button variant="ghost" className="danger-btn" onClick={() => { if (window.confirm('Archive entire account?')) logout() }}>
+                  <Button variant="ghost" className="danger-btn" onClick={() => setDeleteModalOpen(true)}>
                     <Trash2 size={16} /> Delete Forever
                   </Button>
                 </div>
@@ -199,6 +200,17 @@ const Settings = () => {
           </AnimatePresence>
         </div>
       </div>
+
+      <ConfirmDialog 
+        isOpen={isDeleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        onConfirm={() => deleteAccountMutation.mutate()}
+        title="Delete Account?"
+        message="This action is irreversible. All your resumes, optimizations, and personal data will be permanently removed."
+        confirmText="Yes, delete my account"
+        cancelText="Cancel"
+        isDanger={true}
+      />
     </motion.div>
   )
 }

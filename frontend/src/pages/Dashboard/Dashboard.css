@@ -408,16 +408,6 @@
 .db-qa:hover .db-qa-arrow { color: #5b9fff; transform: translate(2px,-2px); }
 
 /* ── Status Panel internal ── */
-.db-free-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #5b9fff;
-  background: rgba(91,159,255,0.1);
-  border: 1px solid rgba(91,159,255,0.2);
-  border-radius: 4px;
-  padding: 2px 7px;
-}
 
 .db-readiness {
   display: flex;
@@ -444,60 +434,16 @@
   flex-shrink: 0;
 }
 
-.db-usage { margin-bottom: 18px; }
-.db-usage-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #56718a;
-  margin-bottom: 8px;
+.db-checklist { display: flex; flex-direction: column; gap: 10px; }
+.db-check-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: #7a8ba8;
 }
-.db-usage-count { color: #c8d8f0; }
-.db-usage-count strong { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #f0f4ff; }
-.db-usage-track {
-  height: 5px;
-  background: rgba(255,255,255,0.05);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.db-usage-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #5b9fff, #00e5b0);
-  border-radius: 999px;
-  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 8px rgba(91,159,255,0.4);
-}
-.db-usage-fill.fill-warn { background: linear-gradient(90deg, #ff9547, #ff5577); }
-.db-usage-note { font-size: 11px; color: #3e5070; margin-top: 6px; }
+.db-check-item.check-ok { color: #00e5b0; }
+.db-check-item.check-warn { color: #ff5577; }
+.db-check-item.check-idle { color: #56718a; }
+.db-check-cta { margin-left: auto; font-size: 11px; color: #5b9fff; text-decoration: none; font-weight: 600; }
 
-.db-upgrade {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 13px 14px;
-  background: linear-gradient(135deg, rgba(163,116,249,0.08), rgba(91,159,255,0.06));
-  border: 1px solid rgba(163,116,249,0.18);
-  border-radius: 12px;
-}
-.db-upgrade-left { display: flex; align-items: center; gap: 10px; }
-.db-star { color: #a374f9; flex-shrink: 0; }
-.db-upgrade-title { font-size: 12.5px; font-weight: 700; color: #c8d8f0; }
-.db-upgrade-sub   { font-size: 11px; color: #56718a; margin-top: 2px; }
-.db-upgrade-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #a374f9, #5b9fff);
-  border: none;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: opacity 0.2s, transform 0.2s;
-}
-.db-upgrade-btn:hover { opacity: 0.9; transform: scale(1.03); }
 
 /* ══ TIPS ══ */
 .db-tips {}
